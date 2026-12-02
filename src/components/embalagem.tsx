@@ -1,8 +1,8 @@
 import { PRODUTO, asset } from "@/data/produtos";
 
-/* Silhueta ilustrada, sem nome de produto. Dá lugar ao mockup quando `imagem` for preenchida em produtos.ts. */
+/** Mockup oficial compartilhado pela apresentação e pelos kits. */
 export function Embalagem({ className = "" }: { className?: string }) {
-  return <img src={asset(PRODUTO.imagem ?? "/products/silhueta-capsulas.svg")} alt={PRODUTO.imagem ? `Embalagem de ${PRODUTO.nome}` : "Ilustração do frasco"} className={`object-contain ${className}`} />;
+  return <img src={asset(PRODUTO.imagem ?? "/products/silhueta-capsulas.svg")} alt={`Frasco Ossentis ${PRODUTO.nome}, 60 cápsulas`} className={`object-contain ${className}`} />;
 }
 
 /** Conjunto de 1, 3 ou 5 unidades para a galeria de compra. */

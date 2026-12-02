@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Eye, HeartPulse, Headset, Leaf, ShieldCheck, Stethoscope, UserRound, type LucideIcon } from "lucide-react";
+import { BookOpen, Download, Eye, FlaskConical, HeartPulse, Headset, Leaf, ShieldCheck, type LucideIcon } from "lucide-react";
 import { ProdutoAtivos } from "@/components/ativos";
 import { Beneficios } from "@/components/beneficios";
 import { Compra } from "@/components/compra";
 import { Faixa, Faq, Footer, Header } from "@/components/ui";
-import { asset } from "@/data/produtos";
+import { asset, INFORME_TECNICO } from "@/data/produtos";
 import { useHead } from "@/lib/head";
 
 const DIFERENCIAIS: [LucideIcon, string, string][] = [
   [Eye, "Você sabe o que está escolhendo", "Ativos e quantidades apresentados de forma clara, para uma escolha mais consciente."],
   [HeartPulse, "Cuidado completo", "Ossos, cartilagens, articulações e músculos reunidos em uma só fórmula."],
   [Leaf, "Ingredientes selecionados", "Cada fórmula nasce de uma escolha criteriosa de ativos e combinações."],
-  [Stethoscope, "Ao lado de quem entende", "O Dr. Luca, reumatologista, é coprodutor da marca e acompanha de perto quem quer se mover melhor."],
+  [FlaskConical, "Desenvolvimento técnico", "Uma equipe técnica reúne ingredientes selecionados e referências científicas para orientar o desenvolvimento da fórmula."],
   [ShieldCheck, "Transparência de verdade", "Informações completas e acessíveis para você entender melhor o que está consumindo."],
   [Headset, "Estamos perto de você", "Atendimento ágil, humano e uma comunicação simples e clara."],
 ];
@@ -19,7 +19,7 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/movimento.webp")} alt="Mulher de cabelos grisalhos caminhando ao ar livre, sorrindo" fetchPriority="high" className="aspect-square w-full sm:aspect-[16/10] object-cover object-[82%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-[78%_25%]" />
+      <img src={asset("/photos/movimento-bem-movere.webp")} alt="Mulher de cabelos grisalhos subindo uma trilha à beira-mar, com o joelho flexionado e um sorriso confiante" fetchPriority="high" className="aspect-square w-full sm:aspect-[16/10] object-cover object-[82%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-[78%_25%]" />
       <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-gelo/85 via-gelo/55 via-40% to-transparent to-60% lg:block" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
@@ -57,36 +57,26 @@ function Diferenciais() {
   );
 }
 
-function Especialista() {
-  const [aba, setAba] = useState(0);
-  const abas = [["A história da Ossentis", BookOpen], ["Quem é o Dr. Luca", UserRound]] as const;
+function Ciencia() {
   return (
-    <section id="especialista" className="scroll-mt-20 px-5 pb-12 pt-4 sm:px-8 sm:pb-14" aria-label="Conheça o Dr. Luca">
-      <div className="mx-auto grid max-w-[72rem] gap-6 rounded-2xl bg-gelo p-4 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-9 md:p-7">
-        {/* TODO: foto do Dr. Luca */}
-        <div className="grid aspect-[4/5] max-h-96 w-full place-items-center rounded-t-[10rem] rounded-b-2xl bg-ciano">
-          <div className="flex flex-col items-center gap-3"><img src={asset("/brand/simbolo.svg")} alt="" className="w-28" /><span className="text-sm">Foto em breve</span></div>
-        </div>
-        <div className="flex flex-col justify-center">
-          <div role="tablist" aria-label="Sobre a marca e o especialista" className="grid grid-cols-2 gap-2 md:gap-3">
-            {abas.map(([t, I], i) => (
-              <button key={t} role="tab" aria-selected={aba === i} onClick={() => setAba(i)} className={`flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 px-3 py-2 font-semibold leading-tight transition-colors ${aba === i ? "border-prof bg-prof text-white" : "border-prof/20 bg-white hover:border-vivo"}`}>
-                <I className="size-5 shrink-0" aria-hidden />{t}
-              </button>
-            ))}
-          </div>
-          <div className="mt-5 grid leading-relaxed">
-            <div className={`col-start-1 row-start-1 space-y-3 ${aba === 0 ? "" : "invisible"}`}>
-              <p className="text-2xl font-bold leading-snug text-vivo">Da clínica para a rotina.</p>
-              <p>O movimento está em tudo: no passeio, no encontro, no plano feito de última hora. É ele que dá a liberdade de escolher o próprio ritmo.</p>
-              <p>A Ossentis nasceu para proteger essa liberdade, com uma fórmula que reúne o cuidado com ossos, cartilagens e articulações em duas cápsulas ao dia.</p>
-              <p className="font-semibold">Cuidar é abrir espaço para a vida seguir.</p>
+    <section id="ciencia" className="scroll-mt-20 px-5 pb-12 pt-4 sm:px-8 sm:pb-14" aria-labelledby="titulo-ciencia">
+      <div className="mx-auto grid max-w-[72rem] items-center gap-7 rounded-2xl bg-gelo p-5 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-10 md:p-8">
+        <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" aria-label="Abrir informe técnico da Ossentis em PDF, em nova aba" className="group mx-auto block w-full max-w-64 md:max-w-none">
+          <img src={asset("/documents/informe-tecnico-previa.webp")} alt="Prévia do informe técnico Ossentis: composição, articulação do joelho e referências científicas" width={595} height={842} loading="lazy" className="w-full rounded-md border border-prof/15 shadow-lg transition-transform group-hover:-translate-y-1" />
+        </a>
+        <div>
+          <p className="flex items-center gap-2 font-semibold text-vivo"><FlaskConical className="size-5" aria-hidden /> Ciência e transparência</p>
+          <h2 id="titulo-ciencia" className="mt-3 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Conhecimento técnico em cada escolha.</h2>
+          <p className="mt-4 text-lg leading-relaxed">O Bem Movere foi desenvolvido por uma equipe técnica, com seleção criteriosa de ativos e respaldo na literatura científica sobre seus ingredientes.</p>
+          <p className="mt-3 leading-relaxed text-suave">Colágeno tipo II não desnaturado e mais sete ativos em uma fórmula voltada ao cuidado com ossos, cartilagens, articulações e músculos. Composição clara e referências disponíveis para uma escolha informada.</p>
+          <div className="mt-6 border-t border-prof/15 pt-5">
+            <h3 className="text-xl font-bold">Conheça o informe técnico</h3>
+            <p className="mt-2 leading-relaxed text-suave">Consulte a composição, os fundamentos dos ingredientes e as referências científicas reunidas no material da marca, destinado a profissionais de saúde.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" className="brilho flex min-h-12 items-center justify-center gap-2 rounded-md bg-vivo px-5 py-3 font-semibold text-white"><BookOpen className="size-5 shrink-0" aria-hidden /> Ler informe técnico <span className="text-sm font-normal">(PDF)</span><span className="sr-only">, abre em nova aba</span></a>
+              <a href={asset(INFORME_TECNICO)} download className="flex min-h-12 items-center justify-center gap-2 rounded-md border border-prof/25 px-5 py-3 font-semibold hover:border-vivo hover:text-vivo"><Download className="size-5 shrink-0" aria-hidden /> Baixar PDF</a>
             </div>
-            <div className={`col-start-1 row-start-1 space-y-3 ${aba === 1 ? "" : "invisible"}`}>
-              <p className="text-2xl font-bold leading-snug text-vivo">Dr. Luca, reumatologista e coprodutor da Ossentis.</p>
-              <p>A reumatologia é a especialidade médica dedicada às articulações, aos ossos e aos músculos. É dessa vivência que vem o olhar do Dr. Luca para a marca.</p>
-              <p>Ele também está à frente da Cortical, empresa de instrumentos ortopédicos para ortopedistas.</p>
-            </div>
+            <p className="mt-4 text-sm leading-relaxed text-suave">As evidências citadas se referem a ingredientes estudados isoladamente e não representam um estudo clínico da fórmula final. Este produto não é um medicamento.</p>
           </div>
         </div>
       </div>
@@ -124,7 +114,7 @@ export function HomePage() {
         </div>
         <div className="campo-azul">
           <Diferenciais />
-          <Especialista />
+          <Ciencia />
         </div>
         <Faq />
       </main>

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Headset, HeartPulse, Leaf, Menu, Plus, ShieldCheck, X, type LucideIcon } from "lucide-react";
-import { FAQ, asset } from "@/data/produtos";
+import { FAQ, asset, INFORME_TECNICO } from "@/data/produtos";
 
 const NAV = [
   ["/#produto", "O produto"],
   ["/#beneficios", "Benefícios"],
-  ["/#especialista", "Dr. Luca"],
+  ["/#ciencia", "Ciência e transparência"],
   ["/#duvidas", "Dúvidas"],
 ] as const;
 
@@ -98,6 +98,7 @@ export function Footer() {
         <div className="flex flex-col items-center text-center">
           <Link to="/" aria-label="Ossentis, início"><img src={asset("/brand/logo-branco.svg")} alt="Ossentis" className="h-8 w-auto sm:h-10" /></Link>
           <p className="mt-4 text-xs font-semibold uppercase leading-relaxed text-white/90">Não exceder a recomendação diária de consumo indicada na embalagem. Este produto não é um medicamento.</p>
+          <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm underline underline-offset-4 hover:text-ciano">Informe técnico para profissionais de saúde (PDF)<span className="sr-only">, abre em nova aba</span></a>
         </div>
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-4 text-center text-xs text-white/80 sm:flex-row">
           <p>© {new Date().getFullYear()} Ossentis. Todos os direitos reservados.</p>

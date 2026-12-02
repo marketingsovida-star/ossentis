@@ -5,6 +5,7 @@ export const BASE_URL = "https://ossentis.com.br";
 // Enquanto true, o site pede para não aparecer no Google. Trocar para false no lançamento (e tirar o robots do index.html).
 export const EM_APROVACAO: boolean = true;
 export const asset = (p: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${p}`;
+export const INFORME_TECNICO = "/documents/ossentis-bem-movere-informe-tecnico.pdf";
 
 export type Item = { nome: string; qtd: string; nota?: string };
 
@@ -33,8 +34,8 @@ export type Produto = {
 };
 
 export const PRODUTO: Produto = {
-  // TODO: nome provisório (descreve a linha) até a definição do nome comercial.
-  nome: "Saúde Óssea e Articular",
+  nome: "Bem Movere",
+  imagem: "/products/ossentis-bem-movere.webp",
   chamada: "Oito ativos para ossos, cartilagens e articulações.",
   descricao:
     "Colágeno tipo II, ácido hialurônico, MSM e cúrcuma ao lado do magnésio e das vitaminas C, D e K2. Uma única fórmula em cápsulas para acompanhar a sua rotina.",
