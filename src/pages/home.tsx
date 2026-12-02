@@ -3,7 +3,6 @@ import { BookOpen, Download, Eye, FlaskConical, HeartPulse, Headset, Leaf, Shiel
 import { ProdutoAtivos } from "@/components/ativos";
 import { Beneficios } from "@/components/beneficios";
 import { Compra } from "@/components/compra";
-import { VisualCiencia } from "@/components/visual-ciencia";
 import { Faixa, Faq, Footer, Header } from "@/components/ui";
 import { asset, INFORME_TECNICO } from "@/data/produtos";
 import { useHead } from "@/lib/head";
@@ -20,17 +19,19 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <VisualCiencia principal className="aspect-square w-full sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-gelo/85 via-gelo/55 via-40% to-transparent to-60% lg:block" />
+      <img src={asset("/photos/casal-parque-v4.webp")} alt="Casal de idosos caminhando de mãos dadas em um parque arborizado" fetchPriority="high" className="aspect-square w-full object-cover object-[85%_center] sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[65%_center]" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
-        <div className="sobe mx-auto w-full max-w-[35rem] lg:mx-0 text-center lg:text-left">
-          <img src={asset("/brand/logo-azul.svg")} alt="Ossentis" className="mx-auto h-12 w-auto lg:mx-0 lg:h-16" />
-          <h1 className="mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight lg:text-[3.5rem]">Cuidado articular para <span className="text-vivo">seguir em movimento</span></h1>
-          <p className="mt-5 text-lg leading-relaxed">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
+        <div className="sobe mx-auto w-full max-w-[35rem] lg:mx-0 lg:max-w-[min(35rem,48%)] text-center lg:text-left">
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={asset("/brand/logo-branco.svg")} />
+            <img src={asset("/brand/logo-azul.svg")} alt="Ossentis" className="mx-auto h-12 w-auto lg:mx-0 lg:h-16" />
+          </picture>
+          <h1 className="mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight lg:text-[3.5rem] lg:text-white">Cuidado articular para <span className="text-vivo lg:text-white">seguir em movimento</span></h1>
+          <p className="mt-5 text-lg leading-relaxed lg:text-white">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
           <div className="mt-7 grid gap-2.5 lg:grid-cols-2 lg:gap-3">
-            <a href="#produto" className="brilho grid h-14 place-items-center rounded-md bg-vivo text-lg font-semibold text-white">Conhecer o produto</a>
-            <a href="#comprar" className="brilho grid h-14 place-items-center rounded-md bg-prof text-lg font-semibold text-white">Comprar agora</a>
+            <a href="#produto" className="brilho grid h-14 place-items-center rounded-md bg-vivo text-lg font-semibold text-white lg:bg-white lg:text-prof">Conhecer o produto</a>
+            <a href="#comprar" className="brilho grid h-14 place-items-center rounded-md bg-prof text-lg font-semibold text-white lg:bg-vivo">Comprar agora</a>
           </div>
         </div>
       </div>

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, CreditCard, Headset, HeartHandshake, Info, Leaf, Pill, ShieldCheck, Truck } from "lucide-react";
 import { Grupo } from "@/components/embalagem";
-import { VisualCiencia } from "@/components/visual-ciencia";
 import { PRODUTO, type Opcao } from "@/data/produtos";
 
 const ABAS = [
@@ -16,12 +15,11 @@ const DETALHES = [["Composição", Leaf], ["Modo de uso", Pill], ["Cuidados", In
 /** Venda do produto: galeria, escolha de 1, 3 ou 5 frascos e, logo abaixo, composição, modo de uso e cuidados. */
 export function Compra() {
   const [qtd, setQtd] = useState<Opcao["qtd"]>(3);
-  const [vista, setVista] = useState<Opcao["qtd"] | "rotina">(3);
+  const [vista, setVista] = useState<Opcao["qtd"]>(3);
   const [aba, setAba] = useState(0);
   const [detalhe, setDetalhe] = useState<number | null>(null);
   const op = PRODUTO.opcoes.find((o) => o.qtd === qtd)!;
   const card = "rounded-2xl border border-prof/15 bg-white p-4 shadow-xl shadow-prof/5 sm:p-5";
-  const foto = <VisualCiencia className="size-full" />;
 
   return (
     <section id="comprar" className="mx-auto max-w-[76rem] scroll-mt-14 px-4 py-8 sm:px-8 sm:py-10 lg:py-6" aria-label="Comprar">
@@ -29,13 +27,13 @@ export function Compra() {
         <div className={`flex flex-col ${card}`}>
           <div className="relative aspect-square w-full overflow-hidden rounded-xl lg:aspect-auto lg:min-h-0 lg:flex-1" style={{ background: "radial-gradient(circle at 50% 55%, #fff, #dcecf3 78%)" }}>
             <span className="absolute left-3 top-3 z-10 rounded-full bg-prof px-3 py-1 text-xs font-semibold text-white">{PRODUTO.ficha[1][1]}</span>
-            <div key={vista} className="sobe absolute inset-0">{vista === "rotina" ? foto : <Grupo qtd={vista} />}</div>
+            <div key={vista} className="sobe absolute inset-0"><Grupo qtd={vista} /></div>
           </div>
-          <div className="mt-4 grid grid-cols-4 gap-2.5">
-            {([1, 3, 5, "rotina"] as const).map((v) => (
-              <button key={v} aria-label={v === "rotina" ? "Ver produto e articulação" : `Ver ${v}`} aria-pressed={vista === v} onClick={() => setVista(v)}
+          <div className="mt-4 grid grid-cols-3 gap-2.5">
+            {([1, 3, 5] as const).map((v) => (
+              <button key={v} aria-label={`Ver ${v} ${v === 1 ? "frasco" : "frascos"}`} aria-pressed={vista === v} onClick={() => setVista(v)}
                 className={`aspect-square overflow-hidden rounded-lg border bg-bruma transition lg:aspect-[5/4] ${vista === v ? "border-vivo ring-2 ring-vivo/30" : "border-prof/15 hover:border-vivo/50"}`}>
-                {v === "rotina" ? foto : <Grupo qtd={v} mini />}
+                <Grupo qtd={v} mini />
               </button>
             ))}
           </div>
