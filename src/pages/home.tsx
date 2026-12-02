@@ -24,14 +24,15 @@ function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
         <div className="hero-scene-backdrop" aria-hidden="true" style={{ backgroundImage: `url("${imagemBanner}")` }} />
         <img src={imagemBanner} alt="Casal de idosos caminhando em um parque florido sob o céu azul" fetchPriority="high" width={1672} height={941} className="hero-photo" />
       </div>
+      <div className="hero-legibility" aria-hidden="true" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
         <div className="sobe mx-auto w-full max-w-[32rem] text-center lg:mx-0 lg:max-w-[min(32rem,48%)] lg:text-left">
           <img src={asset("/brand/logo-azul-escuro.svg")} alt="Ossentis" className="mx-auto h-12 w-auto lg:mx-0 lg:h-16" />
-          <h1 className="hero-text-outline mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight text-prof lg:mt-6 lg:text-[3rem] lg:leading-[1.08] xl:text-[3.5rem]"><span className="lg:block">Cuidado articular para</span>{" "}<span className="lg:block">seguir em movimento</span></h1>
-          <p className="hero-text-outline mt-5 text-balance text-lg leading-relaxed text-prof xl:text-xl">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
+          <h1 className="mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight text-prof lg:mt-6 lg:text-[3rem] lg:leading-[1.08] xl:text-[3.5rem]"><span className="lg:block">Cuidado articular para</span>{" "}<span className="lg:block">seguir em movimento</span></h1>
+          <p className="mt-5 text-balance text-lg leading-relaxed text-prof lg:font-medium xl:text-xl">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
           <div className="mt-7 grid gap-2.5 lg:grid-cols-2 lg:gap-3">
-            <a href="#produto" className="brilho grid h-14 place-items-center rounded-md bg-vivo text-lg font-semibold text-white lg:bg-white lg:text-prof">Conhecer o produto</a>
+            <a href="#produto" className="brilho grid h-14 place-items-center rounded-md bg-vivo text-lg font-semibold text-white lg:border lg:border-prof/20 lg:bg-white lg:text-prof">Conhecer o produto</a>
             <a href="#comprar" className="brilho grid h-14 place-items-center rounded-md bg-prof text-lg font-semibold text-white lg:bg-vivo">Comprar agora</a>
           </div>
         </div>

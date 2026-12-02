@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-gelo); color: var(--color-prof); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-vivo); outline-offset: 3px; }
-.hero-text-outline { -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; }
+.hero-legibility { display: none; }
 
 /* A foto ocupa a altura disponível em telas largas, sem cortar o casal. */
 .hero-scene { position: relative; aspect-ratio: 1; overflow: hidden; }
@@ -25,6 +25,10 @@ button { cursor: pointer; }
 @media (min-width: 1024px) {
   .hero-scene { position: absolute; inset: 0 0 3.5rem; aspect-ratio: auto; }
   .hero-photo { position: absolute; inset: 0; object-position: 80% top; }
+  .hero-legibility {
+    display: block; position: absolute; inset: 0 0 3.5rem; pointer-events: none;
+    background: linear-gradient(90deg, #f5fafdeb 0%, #f5fafdd9 30%, #f5fafda6 45%, #f5fafd38 57%, transparent 68%);
+  }
 }
 @media (min-width: 1280px) { .hero-photo { object-position: 65% top; } }
 @media (min-width: 1024px) and (min-aspect-ratio: 17/10) {
