@@ -22,7 +22,19 @@ button { cursor: pointer; }
     radial-gradient(ellipse 42% 180% at 87% 115%, color-mix(in oklab, #1957b2 60%, transparent), transparent 72%),
     linear-gradient(103deg, #173e69 0%, #173e69 38%, #1a4b8c 68%, #1957b2 100%);
 }
-/* fundo único das seções claras: os brilhos atravessam as seções, sem emenda entre elas */
+/* Apresentação do produto com um campo próprio de azul e ciano. */
+.produto-campo {
+  background:
+    radial-gradient(ellipse 60% 85% at 5% 8%, #ffffffd9, transparent 70%),
+    radial-gradient(ellipse 55% 85% at 88% 20%, #b9dce173, transparent 70%),
+    linear-gradient(120deg, #f0f7fc 0%, #dceaf7 52%, #c8e1ed 100%);
+}
+.produto-divisor {
+  height: 10px;
+  background: linear-gradient(103deg, var(--color-prof), var(--color-vivo));
+}
+@media (min-width: 640px) { .produto-divisor { height: 12px; } }
+/* Fundo das seções de benefícios e compra. */
 .campo-claro {
   background:
     radial-gradient(ellipse 55% 30rem at 100% 14%, #d6e9f3, transparent),

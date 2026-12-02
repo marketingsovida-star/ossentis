@@ -19,7 +19,7 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/movimento-bem-movere.webp")} alt="Mulher de cabelos grisalhos subindo uma trilha à beira-mar, com o joelho flexionado e um sorriso confiante" fetchPriority="high" className="aspect-square w-full sm:aspect-[16/10] object-cover object-[82%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-[78%_25%]" />
+      <img src={asset("/photos/movimento-natural-v2.webp")} alt="Mulher caminhando com tranquilidade em uma alameda arborizada" fetchPriority="high" className="aspect-square w-full sm:aspect-[16/10] object-cover object-[82%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-[78%_25%]" />
       <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-gelo/85 via-gelo/55 via-40% to-transparent to-60% lg:block" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
@@ -103,12 +103,13 @@ export function HomePage() {
       <Header home visivel={visivel} />
       <main>
         <Hero refHero={refHero} />
-        <div className="campo-claro">
         <ProdutoAtivos
           rotulo="Saúde óssea e articular · 60 cápsulas"
           titulo={<>Ossos e articulações <span className="text-vivo">cuidados em uma só fórmula</span></>}
           descricao="Colágeno tipo II, ácido hialurônico, MSM e cúrcuma para as articulações. Magnésio e vitaminas C, D e K2 para os ossos. Oito ativos em duas cápsulas ao dia, para quem quer continuar se movendo com liberdade."
         />
+        <div className="produto-divisor" aria-hidden="true" />
+        <div className="campo-claro">
         <Beneficios />
         <Compra />
         </div>

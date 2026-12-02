@@ -20,7 +20,7 @@ export function Compra() {
   const [detalhe, setDetalhe] = useState<number | null>(null);
   const op = PRODUTO.opcoes.find((o) => o.qtd === qtd)!;
   const card = "rounded-2xl border border-prof/15 bg-white p-4 shadow-xl shadow-prof/5 sm:p-5";
-  const foto = <img src={asset("/photos/movimento-bem-movere.webp")} alt="Mulher em movimento subindo uma trilha à beira-mar" loading="lazy" className="size-full object-cover object-[82%_center]" />;
+  const foto = <img src={asset("/photos/movimento-natural-v2.webp")} alt="Mulher caminhando em um parque arborizado" loading="lazy" className="size-full object-cover object-[82%_center]" />;
 
   return (
     <section id="comprar" className="mx-auto max-w-[76rem] scroll-mt-14 px-4 py-8 sm:px-8 sm:py-10 lg:py-6" aria-label="Comprar">
