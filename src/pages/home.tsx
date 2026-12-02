@@ -19,16 +19,13 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/casal-lago-azul-v6.webp")} alt="Casal caminhando de mãos dadas à beira de um lago azul em um parque" fetchPriority="high" className="aspect-square w-full object-cover object-[85%_center] sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[65%_center]" />
+      <img src={asset("/photos/casal-parque-enviado.webp")} alt="Casal de idosos caminhando em um parque florido sob o céu azul" fetchPriority="high" width={1672} height={941} className="aspect-square w-full object-cover object-[91%_center] sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[80%_center] xl:object-[65%_center]" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
-      <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
+      <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:items-start lg:px-8 lg:pb-24 lg:pt-[4svh] xl:pt-[8svh]">
         <div className="sobe mx-auto w-full max-w-[32rem] text-center lg:mx-0 lg:max-w-[min(32rem,48%)] lg:text-left">
-          <picture>
-            <source media="(min-width: 1024px)" srcSet={asset("/brand/logo-branco.svg")} />
-            <img src={asset("/brand/logo-azul.svg")} alt="Ossentis" className="mx-auto h-12 w-auto lg:mx-0 lg:h-16" />
-          </picture>
-          <h1 className="mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight lg:mt-6 lg:text-[3rem] lg:leading-[1.08] lg:text-white xl:text-[3.5rem]"><span className="lg:block">Cuidado articular para</span>{" "}<span className="text-vivo lg:block lg:text-white">seguir em movimento</span></h1>
-          <p className="mt-5 text-balance text-lg leading-relaxed lg:text-white xl:text-xl">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
+          <img src={asset("/brand/logo-azul.svg")} alt="Ossentis" className="mx-auto h-12 w-auto lg:mx-0 lg:h-16" />
+          <h1 className="mt-5 text-balance text-[2.5rem] font-bold leading-[1.05] tracking-tight lg:mt-6 lg:text-[3rem] lg:leading-[1.08] xl:text-[3.5rem]"><span className="lg:block">Cuidado articular para</span>{" "}<span className="text-vivo lg:block">seguir em movimento</span></h1>
+          <p className="mt-5 text-balance text-lg leading-relaxed xl:text-xl">Oito ativos em uma só fórmula para cuidar de ossos e articulações e viver o que o movimento permite.</p>
           <div className="mt-7 grid gap-2.5 lg:grid-cols-2 lg:gap-3">
             <a href="#produto" className="brilho grid h-14 place-items-center rounded-md bg-vivo text-lg font-semibold text-white lg:bg-white lg:text-prof">Conhecer o produto</a>
             <a href="#comprar" className="brilho grid h-14 place-items-center rounded-md bg-prof text-lg font-semibold text-white lg:bg-vivo">Comprar agora</a>
