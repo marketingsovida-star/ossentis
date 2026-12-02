@@ -17,9 +17,13 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 ];
 
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
+  const imagemBanner = asset("/photos/casal-parque-novo-enviado.webp");
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/casal-parque-enviado.webp")} alt="Casal de idosos caminhando em um parque florido sob o céu azul" fetchPriority="high" width={1672} height={941} className="aspect-square w-full object-cover object-right sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[80%_70%] xl:object-[65%_70%]" />
+      <div className="hero-scene">
+        <div className="hero-scene-backdrop" aria-hidden="true" style={{ backgroundImage: `url("${imagemBanner}")` }} />
+        <img src={imagemBanner} alt="Casal de idosos caminhando em um parque florido sob o céu azul" fetchPriority="high" width={1672} height={941} className="hero-photo" />
+      </div>
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
         <div className="sobe mx-auto w-full max-w-[32rem] text-center lg:mx-0 lg:max-w-[min(32rem,48%)] lg:text-left">

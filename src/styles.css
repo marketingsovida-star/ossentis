@@ -16,6 +16,28 @@ body { background: var(--color-gelo); color: var(--color-prof); font-family: var
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-vivo); outline-offset: 3px; }
 
+/* A foto ocupa a altura disponível em telas largas, sem cortar o casal. */
+.hero-scene { position: relative; aspect-ratio: 1; overflow: hidden; }
+.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
+.hero-scene-backdrop { display: none; }
+@media (min-width: 640px) { .hero-scene { aspect-ratio: 16 / 10; } }
+@media (min-width: 1024px) {
+  .hero-scene { position: absolute; inset: 0 0 3.5rem; aspect-ratio: auto; }
+  .hero-photo { position: absolute; inset: 0; object-position: 80% top; }
+}
+@media (min-width: 1280px) { .hero-photo { object-position: 65% top; } }
+@media (min-width: 1024px) and (min-aspect-ratio: 17/10) {
+  .hero-scene-backdrop {
+    display: block; position: absolute; inset: -12px;
+    background-size: cover; background-position: left center;
+  }
+  .hero-photo {
+    left: auto; right: 0; width: auto; max-width: 100%; height: 100%;
+    object-fit: contain; object-position: right center;
+    mask-image: linear-gradient(to right, transparent, #000 12%);
+  }
+}
+
 /* fundos */
 .campo-azul {
   background:
