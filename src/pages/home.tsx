@@ -19,7 +19,7 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/casal-parque-azul-v5.webp")} alt="Casal de idosos caminhando de mãos dadas em um parque, com um lago azul ao fundo" fetchPriority="high" className="aspect-square w-full object-cover object-[85%_center] sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[65%_center]" />
+      <img src={asset("/photos/casal-lago-azul-v6.webp")} alt="Casal caminhando de mãos dadas à beira de um lago azul em um parque" fetchPriority="high" className="aspect-square w-full object-cover object-[85%_center] sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3.5rem)] lg:object-[65%_center]" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
         <div className="sobe mx-auto w-full max-w-[32rem] text-center lg:mx-0 lg:max-w-[min(32rem,48%)] lg:text-left">
