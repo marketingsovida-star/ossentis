@@ -15,6 +15,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-gelo); color: var(--color-prof); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-vivo); outline-offset: 3px; }
+.hero-text-outline { -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; }
 
 /* A foto ocupa a altura disponível em telas largas, sem cortar o casal. */
 .hero-scene { position: relative; aspect-ratio: 1; overflow: hidden; }
