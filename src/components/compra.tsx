@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, CreditCard, Headset, HeartHandshake, Info, Leaf, Pill, ShieldCheck, Truck } from "lucide-react";
 import { Grupo } from "@/components/embalagem";
-import { asset, PRODUTO, type Opcao } from "@/data/produtos";
+import { VisualCiencia } from "@/components/visual-ciencia";
+import { PRODUTO, type Opcao } from "@/data/produtos";
 
 const ABAS = [
   { label: "Garantia", icon: HeartHandshake, texto: "Você tem 7 dias de garantia após receber o pedido. Se tiver qualquer questão com a sua compra, fale com o nosso atendimento e nós resolveremos, sem burocracia." },
@@ -20,7 +21,7 @@ export function Compra() {
   const [detalhe, setDetalhe] = useState<number | null>(null);
   const op = PRODUTO.opcoes.find((o) => o.qtd === qtd)!;
   const card = "rounded-2xl border border-prof/15 bg-white p-4 shadow-xl shadow-prof/5 sm:p-5";
-  const foto = <img src={asset("/photos/movimento-natural-v2.webp")} alt="Mulher caminhando em um parque arborizado" loading="lazy" className="size-full object-cover object-[82%_center]" />;
+  const foto = <VisualCiencia className="size-full" />;
 
   return (
     <section id="comprar" className="mx-auto max-w-[76rem] scroll-mt-14 px-4 py-8 sm:px-8 sm:py-10 lg:py-6" aria-label="Comprar">
@@ -32,7 +33,7 @@ export function Compra() {
           </div>
           <div className="mt-4 grid grid-cols-4 gap-2.5">
             {([1, 3, 5, "rotina"] as const).map((v) => (
-              <button key={v} aria-label={v === "rotina" ? "Ver na rotina" : `Ver ${v}`} aria-pressed={vista === v} onClick={() => setVista(v)}
+              <button key={v} aria-label={v === "rotina" ? "Ver produto e articulação" : `Ver ${v}`} aria-pressed={vista === v} onClick={() => setVista(v)}
                 className={`aspect-square overflow-hidden rounded-lg border bg-bruma transition lg:aspect-[5/4] ${vista === v ? "border-vivo ring-2 ring-vivo/30" : "border-prof/15 hover:border-vivo/50"}`}>
                 {v === "rotina" ? foto : <Grupo qtd={v} mini />}
               </button>

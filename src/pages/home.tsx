@@ -3,6 +3,7 @@ import { BookOpen, Download, Eye, FlaskConical, HeartPulse, Headset, Leaf, Shiel
 import { ProdutoAtivos } from "@/components/ativos";
 import { Beneficios } from "@/components/beneficios";
 import { Compra } from "@/components/compra";
+import { VisualCiencia } from "@/components/visual-ciencia";
 import { Faixa, Faq, Footer, Header } from "@/components/ui";
 import { asset, INFORME_TECNICO } from "@/data/produtos";
 import { useHead } from "@/lib/head";
@@ -19,7 +20,7 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
   return (
     <section ref={refHero} id="topo" className="relative overflow-hidden lg:min-h-svh">
-      <img src={asset("/photos/movimento-natural-v2.webp")} alt="Mulher caminhando com tranquilidade em uma alameda arborizada" fetchPriority="high" className="aspect-square w-full sm:aspect-[16/10] object-cover object-[82%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-[78%_25%]" />
+      <VisualCiencia principal className="aspect-square w-full sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto lg:size-full" />
       <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-gelo/85 via-gelo/55 via-40% to-transparent to-60% lg:block" />
       <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
       <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
