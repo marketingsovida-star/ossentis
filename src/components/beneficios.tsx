@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, ArrowRight, Bone, Layers, Zap } from "lucide-react";
+import { Activity, ArrowRight, Bone, Citrus, Droplets, Layers, Zap } from "lucide-react";
+import { Citacao } from "@/components/citacao";
 
 const BS = [
-  { zona: "osso", icon: Bone, titulo: "Sustenta seus ossos", texto: "Reúne o que o corpo usa para absorver o cálcio e formar e manter os ossos.", ativos: "Vitamina D, vitamina K2 e magnésio" },
-  { zona: "cart", icon: Layers, titulo: "Cuida da cartilagem", texto: "Leva o colágeno próprio da cartilagem, que amortece cada passo do seu dia.", ativos: "Colágeno tipo II e vitamina C" },
-  { zona: "liquido", icon: Activity, titulo: "Acompanha seus movimentos", texto: "Combina ativos ligados à lubrificação e ao tecido que envolve as articulações.", ativos: "Ácido hialurônico, MSM e cúrcuma" },
-  { zona: "musculo", icon: Zap, titulo: "Mantém os músculos ativos", texto: "Auxilia o funcionamento dos músculos, que dão firmeza a cada passo.", ativos: "Magnésio e vitamina D" },
+  { zona: "cart", icon: Layers, titulo: "Cartilagem", texto: "O colágeno tipo II não desnaturado é estudado pela interação com o sistema imune intestinal, via tolerância oral.", ativos: "Colágeno tipo II · 1,6 mg", fontes: [1, 2] },
+  { zona: "osso", icon: Bone, titulo: "Osso subcondral", texto: "Abaixo da cartilagem, o osso dá sustentação à articulação. A vitamina K auxilia sua manutenção e a D, a absorção de cálcio e fósforo.", ativos: "K2 · 120 µg + D3 · 2.000 UI + magnésio", fontes: [6] },
+  { zona: "cart", icon: Citrus, titulo: "Matriz de colágeno", texto: "A vitamina C auxilia na formação do colágeno, que participa da estrutura de ossos e cartilagens.", ativos: "Vitamina C · 100 mg · 100% VD", fontes: [6] },
+  { zona: "liquido", icon: Droplets, titulo: "Líquido sinovial", texto: "O ácido hialurônico integra naturalmente o líquido que contribui para a lubrificação das articulações.", ativos: "Ácido hialurônico · 50 mg", fontes: [3] },
+  { zona: "liquido", icon: Activity, titulo: "Sinóvia", texto: "A membrana sinovial reveste a articulação. A curcumina é investigada em estudos de sintomas articulares; o MSM fornece enxofre orgânico.", ativos: "Curcumina · 130 mg + MSM · 100 mg", fontes: [4] },
+  { zona: "musculo", icon: Zap, titulo: "Músculos", texto: "A musculatura contribui para a estabilidade do joelho. Vitamina D e magnésio auxiliam no funcionamento muscular.", ativos: "Vitamina D3 + magnésio · 63 mg", fontes: [6] },
 ];
 
 const FEMUR = "M150 0V150C150 200 90 205 88 255C87 300 130 318 165 308C185 302 190 285 200 285C210 285 215 302 235 308C270 318 313 300 312 255C310 205 250 200 250 150V0Z";
@@ -19,12 +22,12 @@ export function Beneficios() {
   const z = (nome: string) => ({ className: `zona z-${nome} ${zona === nome ? "on" : ""}`, onClick: () => setZona(nome) });
 
   const card = (i: number) => {
-    const { zona: zn, icon: I, titulo, texto, ativos } = BS[i];
+    const { zona: zn, icon: I, titulo, texto, ativos, fontes } = BS[i];
     const on = zona === zn;
     return (
-      <li key={zn} className="flex shrink-0 basis-[86%] snap-center lg:basis-auto">
+      <li key={titulo} className={`flex shrink-0 basis-[86%] snap-center flex-col rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300 lg:basis-auto ${on ? "border-vivo shadow-lg shadow-vivo/10" : "border-prof/15"}`}>
         <button aria-pressed={on} onClick={() => setZona(zn)} onMouseEnter={() => setZona(zn)} onFocus={() => setZona(zn)}
-          className={`flex w-full flex-col justify-center rounded-2xl border bg-white p-5 text-left transition-[border-color,box-shadow] duration-300 ${on ? "border-vivo shadow-lg shadow-vivo/10" : "border-prof/15"}`}>
+          className="flex w-full flex-1 flex-col rounded-2xl p-5 pb-2 text-left">
           <span className="flex items-center gap-3">
             <span className={`grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-300 ${on ? "bg-vivo text-white" : "bg-vivo/10 text-vivo"}`}><I className="size-5.5" strokeWidth={1.7} aria-hidden /></span>
             <span className="text-xl font-bold leading-tight">{titulo}</span>
@@ -32,6 +35,7 @@ export function Beneficios() {
           <span className="mt-3 block leading-snug text-suave">{texto}</span>
           <span className="mt-3 block font-semibold leading-snug text-vivo">{ativos}</span>
         </button>
+        <p className="px-5 pb-4 text-xs text-suave">Literatura e fundamentos<Citacao fontes={fontes} /></p>
       </li>
     );
   };
@@ -39,8 +43,8 @@ export function Beneficios() {
   return (
     <section id="beneficios" className="flex scroll-mt-14 items-center overflow-hidden px-5 py-10 sm:px-8 lg:min-h-[calc(100svh-60px)] lg:py-6" aria-labelledby="t-ben">
       <div className="mx-auto w-full max-w-[76rem]">
-        <h2 id="t-ben" className="text-center text-balance text-3xl font-bold leading-tight tracking-tight sm:text-[2.6rem]">O que a Ossentis <span className="text-vivo">faz por você</span></h2>
-        <p className="mx-auto mt-2 max-w-[38em] text-center text-lg text-suave">Um cuidado para a articulação inteira, para você seguir no seu ritmo.</p>
+        <h2 id="t-ben" className="text-center text-balance text-3xl font-bold leading-tight tracking-tight sm:text-[2.6rem]">Da cartilagem ao osso: <span className="text-vivo">cada tecido importa</span></h2>
+        <p className="mx-auto mt-3 max-w-[42em] text-center text-lg leading-relaxed text-suave">A articulação funciona como um conjunto. Conheça os tecidos envolvidos no movimento e os fundamentos dos ativos presentes na fórmula.</p>
 
         <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem_minmax(0,1fr)] lg:gap-8">
           <div className="grid place-items-center lg:col-start-2 lg:row-start-1">
@@ -56,8 +60,8 @@ export function Beneficios() {
           
             </svg>
           </div>
-          <ul className="hidden grid-rows-2 gap-4 lg:col-start-1 lg:row-start-1 lg:grid">{card(0)}{card(1)}</ul>
-          <ul className="hidden grid-rows-2 gap-4 lg:col-start-3 lg:row-start-1 lg:grid">{card(2)}{card(3)}</ul>
+          <ul className="hidden gap-4 lg:col-start-1 lg:row-start-1 lg:grid">{card(0)}{card(1)}{card(2)}</ul>
+          <ul className="hidden gap-4 lg:col-start-3 lg:row-start-1 lg:grid">{card(3)}{card(4)}{card(5)}</ul>
           <ul
             className="-mx-5 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:hidden"
             onScroll={(e) => {

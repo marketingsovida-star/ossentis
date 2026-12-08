@@ -4,18 +4,19 @@ import { Activity, Atom, Bone, ChevronLeft, ChevronRight, Citrus, Droplets, Laye
 import { Embalagem } from "@/components/embalagem";
 import { Reveal } from "@/components/reveal";
 import { PRODUTO } from "@/data/produtos";
+import { Citacao } from "@/components/citacao";
 
-type Ativo = [LucideIcon, string, string];
+type Ativo = [LucideIcon, string, string, string, number[]];
 
 const ATIVOS: Ativo[] = [
-  [Layers, "Colágeno tipo II", "Principal proteína estrutural da cartilagem, com a estrutura preservada."],
-  [Droplets, "Ácido hialurônico", "Faz parte do líquido que lubrifica e amortece as articulações."],
-  [Activity, "MSM", "Fonte de enxofre, mineral presente no tecido que une as articulações."],
-  [Leaf, "Cúrcuma", "Rica em curcuminoides, compostos com ação antioxidante."],
-  [Bone, "Vitamina K2", "Auxilia na manutenção dos ossos, na forma MK-7."],
-  [SunMedium, "Vitamina D", "Auxilia na absorção do cálcio e na formação dos ossos."],
-  [Atom, "Magnésio", "Auxilia na formação dos ossos e no funcionamento muscular."],
-  [Citrus, "Vitamina C", "Auxilia na formação do colágeno, base da cartilagem e dos ossos."],
+  [Layers, "Colágeno tipo II", "Forma não desnaturada, com epítopos preservados e mecanismo de tolerância oral proposto na literatura.", "1,6 mg", [1, 2]],
+  [Droplets, "Ácido hialurônico", "Componente natural do líquido sinovial, estudado também por suplementação oral.", "50 mg", [3]],
+  [Activity, "MSM", "Metilsulfonilmetano: fonte de enxofre orgânico, presente na composição do Bem Movere.", "100 mg", []],
+  [Leaf, "Curcumina", "Composto da Curcuma longa investigado em estudos de dor e função articular.", "130 mg", [4]],
+  [Bone, "Vitamina K2", "Na forma MK-7. A vitamina K auxilia na manutenção dos ossos.", "120 µg · 100% VD", [6]],
+  [SunMedium, "Vitamina D3", "Auxilia na absorção de cálcio e fósforo e no funcionamento muscular.", "2.000 UI · 50 µg", [6]],
+  [Atom, "Magnésio", "Auxilia na formação de ossos e dentes e no funcionamento muscular.", "63 mg · 15% VD", [6]],
+  [Citrus, "Vitamina C", "Auxilia na formação do colágeno, proteína da matriz de tecidos como ossos e cartilagem.", "100 mg · 100% VD", [6]],
 ];
 
 /** Apresentação do produto: texto, embalagem e carrossel de ativos (estrutura da Viva One / Duet). */
@@ -57,16 +58,18 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
               setFim(t.scrollLeft < 8 ? "ini" : t.scrollLeft + t.clientWidth > t.scrollWidth - 8 ? "fim" : "meio");
             }}
             className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none]">
-            {ATIVOS.map(([I, nome, texto]) => (
+            {ATIVOS.map(([I, nome, texto, dose, fontes]) => (
               <li key={nome} className="flex shrink-0 basis-[82%] snap-start flex-col items-center rounded-xl border border-prof/15 bg-white/75 px-4 py-6 text-center sm:basis-[calc((100%-2rem)/3)] lg:basis-[calc((100%-4rem)/5)]">
                 <I className={`size-8 stroke-[1.6] text-vivo`} aria-hidden />
                 <p className="mt-3 text-xl font-bold leading-tight">{nome}</p>
-                <p className="mt-2 text-[15px] leading-snug text-prof/85">{texto}</p>
+                <p className="mt-2 text-sm font-semibold text-vivo">{dose}</p>
+                <p className="mt-2 text-[15px] leading-snug text-prof/85">{texto}<Citacao fontes={fontes} /></p>
               </li>
             ))}
           </ul>
           {seta(1)}
         </Reveal>
+        <p className="mt-3 text-center text-xs leading-relaxed text-suave">Quantidades por porção de 2 cápsulas. VD: valor diário de referência. Os números sobrescritos levam às fontes.</p>
       </div>
     </section>
   );
