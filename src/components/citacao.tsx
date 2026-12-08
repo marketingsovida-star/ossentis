@@ -1,7 +1,8 @@
 import { REFERENCIAS } from "@/data/ciencia";
 
 export function Citacao({ fontes }: { fontes: readonly number[] }) {
-  return <sup className="ml-1 inline-flex gap-1 align-super text-xs font-semibold leading-none text-vivo">
-    {fontes.map((id) => <a key={id} href={`#ref-${id}`} aria-label={`Referência ${id}: ${REFERENCIAS.find((r) => r.id === id)?.autores}`} className="rounded-sm px-0.5 underline decoration-vivo/40 underline-offset-2 hover:decoration-vivo">{id}</a>)}
-  </sup>;
+  if (!fontes.length) return null;
+  return <span className="ml-2 inline-flex gap-1 align-middle text-sm font-semibold text-vivo">
+    {fontes.map((id) => <a key={id} href={`#ref-${id}`} aria-label={`Referência ${id}: ${REFERENCIAS.find((r) => r.id === id)?.autores}`} className="inline-flex min-h-7 min-w-7 items-center justify-center rounded border border-vivo/20 bg-vivo/5 px-1 transition-colors hover:border-vivo hover:bg-vivo/10">{id}</a>)}
+  </span>;
 }

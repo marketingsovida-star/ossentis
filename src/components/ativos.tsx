@@ -57,19 +57,20 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
               const t = e.currentTarget;
               setFim(t.scrollLeft < 8 ? "ini" : t.scrollLeft + t.clientWidth > t.scrollWidth - 8 ? "fim" : "meio");
             }}
-            className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none]">
+            className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-6">
             {ATIVOS.map(([I, nome, texto, dose, fontes]) => (
-              <li key={nome} className="flex shrink-0 basis-[82%] snap-start flex-col items-center rounded-xl border border-prof/15 bg-white/75 px-4 py-6 text-center sm:basis-[calc((100%-2rem)/3)] lg:basis-[calc((100%-4rem)/5)]">
-                <I className={`size-8 stroke-[1.6] text-vivo`} aria-hidden />
-                <p className="mt-3 text-xl font-bold leading-tight">{nome}</p>
-                <p className="mt-2 text-sm font-semibold text-vivo">{dose}</p>
-                <p className="mt-2 text-[15px] leading-snug text-prof/85">{texto}<Citacao fontes={fontes} /></p>
+              <li key={nome} className="flex shrink-0 basis-[88%] snap-start flex-col items-center rounded-2xl border border-prof/15 bg-white/85 px-5 py-7 text-center sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-4.5rem)/4)]">
+                <I className="size-9 stroke-[1.6] text-vivo" aria-hidden />
+                <p className="mt-4 text-2xl font-bold leading-tight">{nome}</p>
+                <p className="mt-3 text-lg font-semibold text-vivo">{dose}</p>
+                <p className="mt-3 text-lg leading-relaxed text-prof/85">{texto}</p>
+                {fontes.length > 0 && <p className="mt-auto pt-4 text-base text-suave">Fontes<Citacao fontes={fontes} /></p>}
               </li>
             ))}
           </ul>
           {seta(1)}
         </Reveal>
-        <p className="mt-3 text-center text-xs leading-relaxed text-suave">Quantidades por porção de 2 cápsulas. VD: valor diário de referência. Os números sobrescritos levam às fontes.</p>
+        <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-relaxed text-suave">Quantidades por porção de 2 cápsulas. VD: valor diário de referência. Os números levam às fontes científicas.</p>
       </div>
     </section>
   );
