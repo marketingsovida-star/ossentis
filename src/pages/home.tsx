@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Download, Eye, FlaskConical, HeartPulse, Headset, Leaf, ShieldCheck, type LucideIcon } from "lucide-react";
 import { ProdutoAtivos } from "@/components/ativos";
 import { Beneficios } from "@/components/beneficios";
-import { Evidencias, Referencias } from "@/components/evidencias";
+import { Evidencias } from "@/components/evidencias";
 import { Compra } from "@/components/compra";
 import { Faixa, Faq, Footer, Header } from "@/components/ui";
 import { asset, INFORME_TECNICO } from "@/data/produtos";
@@ -120,7 +120,6 @@ export function HomePage() {
           <Diferenciais />
           <Ciencia />
         </div>
-        <Referencias />
         <Faq />
       </main>
       <Footer />

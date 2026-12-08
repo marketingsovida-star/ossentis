@@ -28,24 +28,24 @@ export function Evidencias() {
         </div>
 
         <div id="estudo-painel-0" role="tabpanel" aria-labelledby="estudo-tab-0" tabIndex={0} hidden={tab !== 0}>
-          <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-2 lg:gap-9">
+          <div className="grid items-start gap-5 p-5 sm:p-6 lg:grid-cols-2 lg:gap-8">
             <div>
               <p className="font-semibold text-vivo">Ensaio clínico<Citacao fontes={[1]} /></p>
               <h3 className="mt-2 text-2xl font-bold leading-tight sm:text-[1.75rem]">Função articular em 180 dias</h3>
-              <p className="mt-4 text-[17px] leading-relaxed text-suave">Estudo multicêntrico, randomizado e duplo-cego em osteoartrite de joelho (Kellgren–Lawrence 2 ou 3).</p>
-              <p className="mt-4 rounded-lg bg-gelo px-4 py-3 text-base"><strong className="text-vivo">191 participantes</strong><span className="mx-2 text-prof/30">·</span>180 dias</p>
-              <p className="mt-4 hidden text-base leading-relaxed text-suave lg:block">O WOMAC avalia dor, rigidez e função física. Valores mais negativos indicam maior redução do escore.</p>
+              <p className="mt-3 text-[17px] leading-relaxed text-suave">Estudo multicêntrico, randomizado e duplo-cego em osteoartrite de joelho (Kellgren–Lawrence 2 ou 3).</p>
+              <p className="mt-3 rounded-lg bg-gelo px-4 py-2.5 text-base"><strong className="text-vivo">191 participantes</strong><span className="mx-2 text-prof/30">·</span>180 dias</p>
+              <p className="mt-3 hidden text-base leading-relaxed text-suave lg:block">O WOMAC avalia dor, rigidez e função física. Valores mais negativos indicam maior redução do escore.</p>
             </div>
             <figure aria-labelledby="womac-titulo">
               <figcaption id="womac-titulo" className="text-lg font-bold">Redução do WOMAC total</figcaption>
-              <ul className="mt-4 space-y-4" aria-label="Resultados em pontos do WOMAC aos 180 dias">
+              <ul className="mt-3 space-y-3" aria-label="Resultados em pontos do WOMAC aos 180 dias">
                 {WOMAC.map(({ grupo, valor, destaque }) => <li key={grupo}>
-                  <div className="mb-1.5 flex items-end justify-between gap-3 text-base"><span className={destaque ? "font-semibold" : "text-suave"}>{grupo}</span><strong className={`shrink-0 text-2xl tabular-nums ${destaque ? "text-vivo" : "text-prof"}`}>−{Math.abs(valor)}</strong></div>
-                  <div className="h-3 rounded-full bg-prof/7" aria-hidden="true"><div className={`h-full rounded-full ${destaque ? "bg-vivo" : "bg-prof/35"}`} style={{ width: `${Math.abs(valor) / 600 * 100}%` }} /></div>
+                  <div className="mb-1 flex items-end justify-between gap-3 text-base"><span className={destaque ? "font-semibold" : "text-suave"}>{grupo}</span><strong className={`shrink-0 text-xl leading-6 tabular-nums ${destaque ? "text-vivo" : "text-prof"}`}>−{Math.abs(valor)}</strong></div>
+                  <div className="h-2.5 rounded-full bg-prof/7" aria-hidden="true"><div className={`h-full rounded-full ${destaque ? "bg-vivo" : "bg-prof/35"}`} style={{ width: `${Math.abs(valor) / 600 * 100}%` }} /></div>
                 </li>)}
               </ul>
-              <p className="mt-4 text-base leading-snug text-suave">Variação média em 180 dias. Escala: 0 a 600 pontos de redução.</p>
-              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-prof/15 pt-3 text-base leading-snug"><p><strong className="text-vivo">p = 0,002</strong><br />UC-II vs. placebo</p><p><strong className="text-vivo">p = 0,04</strong><br />UC-II vs. glucosamina + condroitina</p></div>
+              <p className="mt-3 text-base leading-snug text-suave">Variação média em 180 dias. Escala: 0 a 600 pontos de redução.</p>
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-prof/15 pt-2 text-base leading-snug"><p><strong className="text-vivo">p = 0,002</strong><br />UC-II vs. placebo</p><p><strong className="text-vivo">p = 0,04</strong><br />UC-II vs. glucosamina + condroitina</p></div>
             </figure>
           </div>
           <details className="group border-t border-prof/15">
@@ -58,20 +58,22 @@ export function Evidencias() {
         </div>
 
         <div id="estudo-painel-1" role="tabpanel" aria-labelledby="estudo-tab-1" tabIndex={0} hidden={tab !== 1}>
-          <div className="grid gap-6 p-5 sm:p-6 lg:min-h-[25rem] lg:grid-cols-2 lg:items-center lg:gap-9">
+          <div className="grid items-start gap-5 p-5 sm:p-6 lg:grid-cols-2 lg:gap-8">
             <div><p className="font-semibold text-vivo">Meta-análise · Curcumina</p><h3 className="mt-2 text-2xl font-bold leading-tight sm:text-[1.75rem]">Dor e função articular<Citacao fontes={[4]} /></h3><p className="mt-4 text-[17px] leading-relaxed text-suave">A análise encontrou melhora de dor e função em relação ao placebo em pessoas com osteoartrite. Não mostrou superioridade em relação aos tratamentos ativos comparados.</p></div>
             <div className="rounded-xl bg-gelo p-5"><p className="text-3xl font-bold text-vivo">12 estudos <span className="text-base font-normal text-prof">analisados</span></p><h4 className="mt-4 font-semibold">Como interpretar</h4><p className="mt-2 text-base leading-relaxed text-suave">As doses, formulações e resultados variaram entre os estudos. Não é possível atribuir o mesmo efeito aos 130 mg de curcumina do Bem Movere apenas pela presença do ingrediente.</p></div>
           </div>
         </div>
 
         <div id="estudo-painel-2" role="tabpanel" aria-labelledby="estudo-tab-2" tabIndex={0} hidden={tab !== 2}>
-          <div className="grid gap-6 p-5 sm:p-6 lg:min-h-[25rem] lg:grid-cols-2 lg:items-center lg:gap-9">
+          <div className="grid items-start gap-5 p-5 sm:p-6 lg:grid-cols-2 lg:gap-8">
             <div><p className="font-semibold text-vivo">Revisão sistemática · Ácido hialurônico</p><h3 className="mt-2 text-2xl font-bold leading-tight sm:text-[1.75rem]">Um componente do líquido sinovial<Citacao fontes={[3]} /></h3><p className="mt-4 text-[17px] leading-relaxed text-suave">Presente naturalmente no líquido das articulações, o ácido hialurônico também é estudado por via oral. A revisão reúne pesquisas com doses entre 30 e 300 mg ao dia.</p></div>
             <div className="rounded-xl bg-gelo p-5"><p className="text-3xl font-bold text-vivo">50 mg <span className="text-base font-normal text-prof">por porção do Bem Movere</span></p><h4 className="mt-4 font-semibold">Como interpretar</h4><p className="mt-2 text-base leading-relaxed text-suave">Estar na faixa estudada não comprova equivalência entre preparações, nem permite transferir os resultados dos estudos para a fórmula.</p></div>
           </div>
         </div>
         <p className="border-t border-prof/15 bg-gelo px-5 py-3 text-base leading-relaxed text-suave sm:px-6">Estudos de ingredientes e preparações específicas; não são ensaios clínicos do Bem Movere.</p>
       </div>
+
+      <Referencias />
 
       <details className="campo-azul group mt-4 overflow-hidden rounded-2xl text-white">
         <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden"><span className="text-lg font-semibold">Como funciona a tolerância oral do colágeno?</span><ChevronDown className="size-5 shrink-0 text-ciano transition-transform group-open:rotate-180" aria-hidden /></summary>
@@ -92,7 +94,7 @@ export function Evidencias() {
   </section>;
 }
 
-export function Referencias() {
+function Referencias() {
   const bibliografia = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const revelar = () => {
@@ -107,9 +109,9 @@ export function Referencias() {
     window.addEventListener("hashchange", revelar);
     return () => window.removeEventListener("hashchange", revelar);
   }, []);
-  return <section id="referencias" className="scroll-mt-16 bg-gelo px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="t-referencias">
-    <details ref={bibliografia} className="group mx-auto max-w-[76rem] overflow-hidden rounded-2xl border border-prof/15 bg-white">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-5 sm:p-6 [&::-webkit-details-marker]:hidden"><div><p className="flex items-center gap-2 font-semibold text-vivo"><BookOpen className="size-5" aria-hidden /> 8 fontes para consultar</p><h2 id="t-referencias" className="mt-1 text-xl font-bold leading-tight sm:text-2xl">Referências científicas e regulatórias</h2></div><ChevronDown className="size-5 shrink-0 text-vivo transition-transform group-open:rotate-180" aria-hidden /></summary>
+  return <section id="referencias" className="mt-4 scroll-mt-16" aria-labelledby="t-referencias">
+    <details ref={bibliografia} className="group overflow-hidden rounded-2xl border border-prof/15 bg-white">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden"><div className="flex items-center gap-3"><BookOpen className="size-5 shrink-0 text-vivo" aria-hidden /><h3 id="t-referencias" className="text-lg font-semibold leading-tight">Referências científicas e regulatórias</h3></div><span className="flex shrink-0 items-center gap-3 text-vivo"><span className="hidden text-base sm:inline">8 fontes</span><ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden /></span></summary>
       <div className="border-t border-prof/15 px-5 pb-5 sm:px-6 sm:pb-6">
         <p className="pt-5 text-base leading-relaxed text-suave">Numeração correspondente ao informe técnico. Os títulos descrevem o tema das publicações; os links levam às fontes originais.</p>
         <ol className="mt-3 grid gap-x-8 md:grid-cols-2">
