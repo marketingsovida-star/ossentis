@@ -9,7 +9,7 @@ import { Citacao } from "@/components/citacao";
 type Ativo = [LucideIcon, string, string, string, number[]];
 
 const ATIVOS: Ativo[] = [
-  [Layers, "Colágeno tipo II", "Forma não desnaturada, com epítopos preservados e mecanismo de tolerância oral proposto na literatura.", "1,6 mg", [1, 2]],
+  [Layers, "Colágeno tipo II", "Forma não desnaturada, estudada por seu mecanismo proposto de tolerância oral.", "1,6 mg", [1, 2]],
   [Droplets, "Ácido hialurônico", "Componente natural do líquido sinovial, estudado também por suplementação oral.", "50 mg", [3]],
   [Activity, "MSM", "Metilsulfonilmetano: fonte de enxofre orgânico, presente na composição do Bem Movere.", "100 mg", []],
   [Leaf, "Curcumina", "Composto da Curcuma longa investigado em estudos de dor e função articular.", "130 mg", [4]],
@@ -59,18 +59,18 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
             }}
             className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-6">
             {ATIVOS.map(([I, nome, texto, dose, fontes]) => (
-              <li key={nome} className="flex shrink-0 basis-[88%] snap-start flex-col items-center rounded-2xl border border-prof/15 bg-white/85 px-5 py-7 text-center sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-4.5rem)/4)]">
-                <I className="size-9 stroke-[1.6] text-vivo" aria-hidden />
-                <p className="mt-4 text-2xl font-bold leading-tight">{nome}</p>
-                <p className="mt-3 text-lg font-semibold text-vivo">{dose}</p>
-                <p className="mt-3 text-lg leading-relaxed text-prof/85">{texto}</p>
-                {fontes.length > 0 && <p className="mt-auto pt-4 text-base text-suave">Fontes<Citacao fontes={fontes} /></p>}
+              <li key={nome} className="flex shrink-0 basis-[88%] snap-start flex-col items-center rounded-xl border border-prof/15 bg-white/85 px-4 py-5 text-center sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-4.5rem)/4)]">
+                <I className="size-7 stroke-[1.6] text-vivo" aria-hidden />
+                <p className="mt-3 text-xl font-bold leading-tight">{nome}</p>
+                <p className="mt-2 text-base font-semibold text-vivo">{dose}</p>
+                <p className="mt-2 text-base leading-relaxed text-prof/85">{texto}</p>
+                {fontes.length > 0 && <p className="mt-auto pt-3 text-base text-suave">Fontes<Citacao fontes={fontes} /></p>}
               </li>
             ))}
           </ul>
           {seta(1)}
         </Reveal>
-        <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-relaxed text-suave">Quantidades por porção de 2 cápsulas. VD: valor diário de referência. Os números levam às fontes científicas.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-center text-base leading-relaxed text-suave">Quantidades por 2 cápsulas. VD: valor diário de referência. Os números levam às fontes.</p>
       </div>
     </section>
   );

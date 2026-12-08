@@ -64,24 +64,21 @@ function Diferenciais() {
 
 function Ciencia() {
   return (
-    <section id="ciencia" className="scroll-mt-20 px-5 pb-14 pt-6 sm:px-8 sm:pb-20" aria-labelledby="titulo-ciencia">
-      <div className="mx-auto grid max-w-[76rem] items-center gap-8 rounded-2xl bg-gelo p-6 sm:rounded-3xl sm:p-9 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14 lg:p-10">
-        <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" aria-label="Abrir informe técnico da Ossentis em PDF, em nova aba" className="group mx-auto block w-full max-w-72 lg:max-w-none">
+    <section id="ciencia" className="scroll-mt-16 px-5 pb-10 pt-4 sm:px-8 sm:pb-12" aria-labelledby="titulo-ciencia">
+      <div className="mx-auto grid max-w-[72rem] items-center gap-6 rounded-2xl bg-gelo p-5 sm:p-6 md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-9">
+        <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" aria-label="Abrir informe técnico da Ossentis em PDF, em nova aba" className="group hidden w-full md:block">
           <img src={asset("/documents/informe-tecnico-v9-previa.webp")} alt="Informe técnico atualizado: tecidos da articulação, gráfico do estudo clínico e composição do Bem Movere" width={595} height={842} loading="lazy" className="w-full rounded-md border border-prof/15 shadow-lg transition-transform group-hover:-translate-y-1" />
         </a>
         <div>
-          <p className="flex items-center gap-2 text-base font-semibold text-vivo sm:text-lg"><FlaskConical className="size-5" aria-hidden /> Ciência e transparência</p>
-          <h2 id="titulo-ciencia" className="mt-3 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-[2.6rem]">O informe técnico, <span className="text-vivo">por completo.</span></h2>
-          <p className="mt-4 text-lg leading-relaxed">O Bem Movere foi desenvolvido por uma equipe técnica, com seleção criteriosa de ativos e respaldo na literatura científica sobre seus ingredientes.</p>
-          <p className="mt-4 text-lg leading-relaxed text-suave">Fundamentos por tecido da articulação, mecanismo proposto de tolerância oral, composição por porção e referências dos estudos, reunidos em um só documento.</p>
-          <div className="mt-6 border-t border-prof/15 pt-5">
-            <h3 className="text-xl font-bold">Consulte a versão atualizada</h3>
-            <p className="mt-2 text-lg leading-relaxed text-suave">Acesse os detalhes técnicos e as oito referências científicas e regulatórias reunidas pela marca.</p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" className="brilho flex min-h-14 items-center justify-center gap-2 rounded-md bg-vivo px-5 py-3 text-lg font-semibold text-white"><BookOpen className="size-5 shrink-0" aria-hidden /> Ler informe técnico<span className="sr-only"> em PDF, abre em nova aba</span></a>
-              <a href={asset(INFORME_TECNICO)} download className="flex min-h-14 items-center justify-center gap-2 rounded-md border border-prof/25 px-5 py-3 text-lg font-semibold hover:border-vivo hover:text-vivo"><Download className="size-5 shrink-0" aria-hidden /> Baixar PDF</a>
+          <p className="flex items-center gap-2 font-semibold text-vivo"><FlaskConical className="size-5" aria-hidden /> Ciência e transparência</p>
+          <h2 id="titulo-ciencia" className="mt-2 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-[2.1rem]">Conheça o <span className="text-vivo">informe técnico</span></h2>
+          <p className="mt-3 text-[17px] leading-relaxed text-suave">Desenvolvido por uma equipe técnica, o Bem Movere reúne oito ativos com referências na literatura científica. Consulte a composição, os fundamentos dos ingredientes e as fontes no informe atualizado.</p>
+          <div className="mt-4 border-t border-prof/15 pt-4">
+            <div className="grid grid-cols-2 gap-3 sm:flex">
+              <a href={asset(INFORME_TECNICO)} target="_blank" rel="noopener noreferrer" className="brilho flex min-h-12 items-center justify-center gap-2 rounded-md bg-vivo px-3 py-2 text-base font-semibold text-white sm:px-5"><BookOpen className="size-5 shrink-0" aria-hidden /> Ler PDF<span className="sr-only"> do informe técnico, abre em nova aba</span></a>
+              <a href={asset(INFORME_TECNICO)} download className="flex min-h-12 items-center justify-center gap-2 rounded-md border border-prof/25 px-3 py-2 text-base font-semibold hover:border-vivo hover:text-vivo sm:px-5"><Download className="size-5 shrink-0" aria-hidden /> Baixar PDF</a>
             </div>
-            <p className="mt-5 text-base leading-relaxed text-suave">As evidências citadas se referem a ingredientes estudados isoladamente e não representam um estudo clínico da fórmula final. Este produto não é um medicamento.</p>
+            <p className="mt-3 text-base leading-relaxed text-suave">As evidências dos ingredientes não representam um estudo clínico da fórmula final. Este produto não é um medicamento.</p>
           </div>
         </div>
       </div>
